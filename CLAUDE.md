@@ -9,18 +9,21 @@ arquivo.
 
 ## Específico do Claude Code
 
-Comandos do OpenSpec instalados por `openspec init --tools claude` em `.claude/`:
+Skills do OpenSpec geradas por `openspec update` (desde o 2.x não há mais comandos `/opsx:*`).
+Moram em `.agents/skills/`, e `.claude/skills/openspec*` são links simbólicos para lá
+(`skillsScope: project` no `openspec/config.yaml`):
 
-| Comando | Uso |
+| Skill | Uso |
 |---|---|
-| `/opsx:propose` | Cria uma change nova com todos os artefatos |
-| `/opsx:apply` | Implementa as tasks pendentes do `tasks.md` |
-| `/opsx:update` | Ajusta artefatos de uma change em andamento |
-| `/opsx:sync` | Sincroniza specs |
-| `/opsx:archive` | Arquiva a change e mescla os deltas em `openspec/specs/` |
-| `/opsx:explore` | Investiga antes de propor |
+| `/openspec` | Ponto de entrada: responde dúvidas e encaminha para a skill certa |
+| `/openspec-explore` | Investiga antes de propor |
+| `/openspec-propose` | Cria uma change nova com todos os artefatos |
+| `/openspec-update-change` | Ajusta artefatos de uma change em andamento |
+| `/openspec-apply-change` | Implementa as tasks pendentes do `tasks.md` |
+| `/openspec-sync-specs` | Sincroniza specs |
+| `/openspec-archive-change` | Arquiva a change e mescla os deltas em `openspec/specs/` |
 
-Se os comandos não aparecerem, rode `openspec update` e reinicie o Claude Code.
+Se as skills não aparecerem, rode `openspec update` e reinicie o Claude Code.
 
 ### Skills do repositório
 
@@ -34,5 +37,5 @@ ficar idênticas — ao editar uma, copie para a outra):
 | `revisar-codigo` | revisa um PR aberto: um juiz em subagente aplica a rubrica da skill (`rubric.md`: cada cenário da spec com teste que o prove, testes que passam com o código quebrado, severidade ancorada), o `scripts/verify_citations.py` da própria skill confere as citações, cada hipótese é verificada no código e, aprovado o rascunho, publica apontamentos inline por criticidade (🔴/🟡/🟢) com assinatura. O que está fora do escopo do PR vira proposta de Issue. |
 | `tratar-review` | trata os comentários recebidos no nosso PR: triagem com recomendação, o usuário decide, correção verificada, commit via `git-commit`, push e resposta em cada comentário citando o commit. |
 
-As demais skills em `.claude/skills/` (`openspec-*`) são geradas por `openspec init`/`openspec update`
-e não são editadas à mão.
+As skills `openspec*` não seguem essa regra de cópia: são geradas por `openspec update` em
+`.agents/skills/`, chegam a `.claude/skills/` por link simbólico e não são editadas à mão.

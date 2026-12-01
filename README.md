@@ -153,17 +153,17 @@ Issue ─▶ explore ─▶ branch ─▶ propose ─▶ apply ─▶ verificar 
 ```
 
 1. **Issue** descrevendo o trabalho (`gh issue create`).
-2. **Explorar** (`/opsx:explore`), se a intenção admite mais de uma leitura.
+2. **Explorar** (`/openspec-explore`), se a intenção admite mais de uma leitura.
 3. **Branch** com o id da change, a partir da `main`: `git checkout -b 2-login-por-email`.
-4. **Propor** (`/opsx:propose`): gera proposal, design, specs e tasks. Ajustes: `/opsx:update`.
-5. **Implementar** (`/opsx:apply`): cada task só é marcada depois de **concluída e verificada**. O que surgir
+4. **Propor** (`/openspec-propose`): gera proposal, design, specs e tasks. Ajustes: `/openspec-update-change`.
+5. **Implementar** (`/openspec-apply-change`): cada task só é marcada depois de **concluída e verificada**. O que surgir
    no caminho vira task *antes* de ser feito, se está no escopo; se não está, vira Issue nova.
 6. **Verificar:** `openspec validate --all`, `pytest`, `pre-commit` e a verificação manual das tasks.
 7. **Arquivar** (`openspec archive <id> --yes`), ainda na branch e antes do PR.
 8. **Pull Request** com `Closes #<n>` no corpo; só se mescla com o **CI verde**.
 
-A skill `fechar-change` automatiza os passos 6–8. Se os comandos `/opsx:*` não aparecerem no Claude Code,
-rode `openspec update` e reinicie.
+A skill `fechar-change` automatiza os passos 6–8. Se as skills `openspec-*` não aparecerem no Claude
+Code, rode `openspec update` e reinicie.
 
 ### Commits
 

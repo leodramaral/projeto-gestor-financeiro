@@ -54,3 +54,4 @@ rules:
     - Declarar o que fica fora do escopo
   tasks:
     - Cada task é verificável; marque só depois de verificar
+skillsScope: project
