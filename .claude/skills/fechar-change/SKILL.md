@@ -1,6 +1,6 @@
 ---
 name: fechar-change
-description: 'Leva uma change do OpenSpec já implementada até o PR aberto: roda a verificação completa, decide se já dá para arquivar ou se a conclusão depende de algo que só existe depois do PR (ex.: CI passando na aba Actions), commita via skill `git-commit` (sempre com confirmação), empurra e abre o PR — sem perguntar se deve abrir, isso é parte da entrega. Use quando o usuário disser "fecha a change X", "abre o PR da change Y", "isso já tá pronto pra virar PR?", ou ao final de um `/opsx:apply` quando o último checkbox de `tasks.md` for marcado. Não use para o commit isolado de artefatos de `/opsx:propose` (esses não commitam ainda) nem para decidir se uma Issue entra na sprint (skill `sprint-gate`).'
+description: 'Leva uma change do OpenSpec já implementada até o PR aberto: roda a verificação completa, decide se já dá para arquivar ou se a conclusão depende de algo que só existe depois do PR (ex.: CI passando na aba Actions), commita via skill `git-commit` (sempre com confirmação), empurra e abre o PR — sem perguntar se deve abrir, isso é parte da entrega. Use quando o usuário disser "fecha a change X", "abre o PR da change Y", "isso já tá pronto pra virar PR?", ou ao final de um `/openspec-apply-change` quando o último checkbox de `tasks.md` for marcado. Não use para o commit isolado de artefatos de `/openspec-propose` (esses não commitam ainda) nem para decidir se uma Issue entra na sprint (skill `sprint-gate`).'
 license: MIT
 ---
 
@@ -15,11 +15,11 @@ mecânica antes do PR; algumas só provam conclusão depois de ver o resultado n
 ## Quando dispara
 
 - Usuário pede para fechar/concluir uma change, ou para abrir o PR dela.
-- Ao final de um `/opsx:apply`, quando a última task de `tasks.md` é marcada — é o momento de se
+- Ao final de um `/openspec-apply-change`, quando a última task de `tasks.md` é marcada — é o momento de se
   perguntar se já está pronta, não de assumir que sim.
 
-**Não dispara** logo depois de `/opsx:propose` ou `/opsx:update` — artefatos de planejamento não
-commitam sozinhos, só depois que `/opsx:apply` implementar as tasks.
+**Não dispara** logo depois de `/openspec-propose` ou `/openspec-update-change` — artefatos de planejamento não
+commitam sozinhos, só depois que `/openspec-apply-change` implementar as tasks.
 
 ## Passos
 

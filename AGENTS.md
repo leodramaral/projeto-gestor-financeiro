@@ -275,13 +275,13 @@ para rodar nem para desenvolver o app.
 Spec-Driven Development. **Não implemente sem uma change.**
 
 1. A Issue existe (`gh issue create`) e aponta para o trabalho.
-2. `/opsx:explore` quando a intenção tem mais de uma leitura.
+2. `/openspec-explore` quando a intenção tem mais de uma leitura.
 3. Branch com o id da change: `git checkout -b 2-login-por-email`.
-4. `/opsx:propose`. O id da change é `<n>-<nome>`: o número da Issue seguido de um nome em
+4. `/openspec-propose`. O id da change é `<n>-<nome>`: o número da Issue seguido de um nome em
    kebab-case (`2-login-por-email`). Ao arquivar, a pasta ganha a data na frente
    (`2026-10-01-2-login-por-email`). Exceção histórica: `1-boilerplate` e `1-frontend-testes`
    repetem o `1`, porque ambas atendem à Issue #1.
-5. `/opsx:apply`. Marque cada task só depois de **concluída e verificada**.
+5. `/openspec-apply-change`. Marque cada task só depois de **concluída e verificada**.
 6. O que surgir no caminho: dentro do escopo vira task **antes** de ser feito; fora do escopo vira
    Issue nova, e o trabalho corrente não desvia.
 7. Verificar (`openspec validate --all` e a verificação manual descrita nas tasks).
