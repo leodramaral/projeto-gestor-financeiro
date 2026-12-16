@@ -157,16 +157,16 @@ wheels = [
 
 [[package]]
 name = "django"
-version = "5.2.19"
+version = "5.2.20"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asgiref" },
     { name = "sqlparse" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/02/29/a487a108caa76430c8b616aa90a6d09cf431306112c14093e6f0a7454e17/django-5.2.19.tar.gz", hash = "sha256:ad03d8abc51dbff95ebf34b27123cf0c26a3b62db7ba0cd520783686362533d1", size = 10969285, upload-time = "2026-11-03T15:22:09.468Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f3/8d/6acf296dc3bbc421d0f6b763aea6921083ae531e1c9a2b6840c1c8f3ce21/django-5.2.20.tar.gz", hash = "sha256:37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57", size = 10975285, upload-time = "2026-12-02T12:55:10.943Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3c/fb/65b4e897d1268288a46457493d9aec6541be8be08e0093a93cc101c03ab2/django-5.2.19-py3-none-any.whl", hash = "sha256:5965d974a5218a2b68a11dd1276434707f23886525c23f0598eccedaf4f4ca00", size = 8319631, upload-time = "2026-11-03T15:22:03.67Z" },
+    { url = "https://files.pythonhosted.org/packages/57/23/f91e3911198229e639be6984c690dba7aef21c05f72390ebc5d517c01f8b/django-5.2.20-py3-none-any.whl", hash = "sha256:3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0", size = 8320051, upload-time = "2026-12-02T12:55:05.219Z" },
 ]
 
 [[package]]
@@ -199,15 +199,15 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "django", specifier = ">=5.2.19,<5.3" },
+    { name = "django", specifier = ">=5.2.20,<5.3" },
     { name = "django-environ", specifier = ">=0.14.0" },
-    { name = "openai", specifier = ">=3.57.0" },
+    { name = "openai", specifier = ">=3.63.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.6" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "mutmut", specifier = ">=3.8.1" },
+    { name = "mutmut", specifier = ">=3.10.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-django", specifier = ">=4.14.0" },
@@ -477,7 +477,7 @@ wheels = [
 
 [[package]]
 name = "mutmut"
-version = "3.8.1"
+version = "3.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -487,14 +487,14 @@ dependencies = [
     { name = "setproctitle" },
     { name = "textual" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0f/46/2b92ba15645575501fced5c930bd61afbf0dcf5878fcd53615d20f8b838d/mutmut-3.8.1.tar.gz", hash = "sha256:9fb7cfc23caabff22a938e33b8d34317f5fa79b1deab82642cd5e014f3f400aa", size = 87451, upload-time = "2026-10-28T07:54:39.055Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fe/1b/8d7cae6d549e1bf74ac55f4479efa71a294569d69c134fbaf042162d64f2/mutmut-3.10.0.tar.gz", hash = "sha256:2448fb3ce300a8d54d5e01a088f41bc573b216ab23a9f1b07a7514968e84ef14", size = 106325, upload-time = "2026-12-02T12:27:09.614Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/18/0d/1885a8307b845e5b44ddf568939900819653e0168356ab94ed670b0e7ed0/mutmut-3.8.1-py3-none-any.whl", hash = "sha256:e424d72c0557b6a52a721d9b71e2d18eb9590af746db0bbad50b71e8d4d8ed78", size = 82376, upload-time = "2026-10-28T07:54:36.982Z" },
+    { url = "https://files.pythonhosted.org/packages/72/86/16480cb678138216f5aefeb3c7085f80a51c1452c331030275ed99ab7cd5/mutmut-3.10.0-py3-none-any.whl", hash = "sha256:b97a9de08e33c1548ab74abdb23c04536ed6ea11a73cea5951e05dcca24758bb", size = 99204, upload-time = "2026-12-02T12:27:08.451Z" },
 ]
 
 [[package]]
 name = "openai"
-version = "3.57.0"
+version = "3.63.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -504,9 +504,9 @@ dependencies = [
     { name = "sniffio" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/90/b2/97780581dab39384d1de4bc15f1f6cbaff26ce965a46c23a10bd948b71a8/openai-3.57.0.tar.gz", hash = "sha256:5a0a89d6a542efc85e2a8cec701ca9265b795d578c777828e10fafdf80e333b6", size = 2425150, upload-time = "2026-11-20T01:28:43.575Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a3/f9/8cd6cb229260dd80be128079f27c705ffe2e828cad446b73d3b72b3da942/openai-3.63.0.tar.gz", hash = "sha256:d97e2cc745641c855140205671aea7b5d262219764340916ee4d96b94c806ce4", size = 2419406, upload-time = "2026-12-03T05:41:34.297Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/40/0475208a470f90a1d3e94b41382678b44f311c2ea2a317228531e2193567/openai-3.57.0-py3-none-any.whl", hash = "sha256:f97bc74024c06ced8428b56c4a3594066709d3082779bf9d0b4b6092fbf587a8", size = 2451809, upload-time = "2026-11-20T01:28:41.48Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/b7/ef0bc74ed9d6d0c79a0b50bb36963a184a4631385eb1354c01630251b534/openai-3.63.0-py3-none-any.whl", hash = "sha256:51dbe5be02a11eb18b8ac35f2e89bdfbed42b40516f371648197bf7c4e721625", size = 2483418, upload-time = "2026-12-03T05:41:32.002Z" },
 ]
 
 [[package]]
