@@ -178,8 +178,10 @@ estão em [`AGENTS.md`](AGENTS.md), a fonte única também lida pelos agentes de
 ## Parte 3 — Quality gate
 
 Duas camadas verificam o código: o **pre-commit**, a cada `git commit`, e o **CI** (GitHub Actions,
-[`ci.yml`](.github/workflows/ci.yml)), a cada Pull Request e a cada merge na `main`. O ruleset da `main` exige
-os três jobs verdes e uma aprovação.
+[`ci.yml`](.github/workflows/ci.yml)), a cada Pull Request e a cada merge na `main`. Dois rulesets protegem a
+`main`: o `main`, sem exceção para ninguém, exige os três jobs verdes com a branch em dia, as conversas do
+review resolvidas e nenhum alerta novo grave do CodeQL; o `main-review` exige uma aprovação, que o dono do
+repositório pode dispensar no merge.
 
 | Job | Verifica | Reproduzir localmente |
 |---|---|---|
@@ -189,6 +191,8 @@ os três jobs verdes e uma aprovação.
 
 - **Piso de cobertura:** `fail_under` no `pyproject.toml`. Abaixo dele o job falha mesmo com todos os testes
   passando; o piso só sobe, nunca é rebaixado para fazer um PR passar.
+- **Migração esquecida:** um teste (`core/tests/test_migrations.py`) roda `makemigrations --check` e falha
+  quando um model muda sem a migração correspondente.
 - **Pre-commit:** instale uma vez por clone com `uvx pre-commit install` (precisa do
   [`uv`](https://docs.astral.sh/uv/getting-started/installation/), só para esta ferramenta). As regras estão em
   [`.pre-commit-config.yaml`](.pre-commit-config.yaml) e no `pyproject.toml`, os mesmos arquivos do CI.
@@ -197,8 +201,9 @@ os três jobs verdes e uma aprovação.
   motivo) e avaliada no PR.
 - **Dependabot** abre PRs semanais de atualização (Python, npm, Docker, Actions); Django, Node, PostgreSQL e
   Python ficam nas versões LTS fixadas em [`dependabot.yml`](.github/dependabot.yml).
-- **CodeQL** analisa o código em todo PR, em todo push na `main` e semanalmente. Ele **não bloqueia** o merge:
-  leia os alertas do PR antes de mesclar.
+- **CodeQL** analisa o Python, o JavaScript e os workflows em todo PR, em todo push na `main` e semanalmente.
+  Um alerta novo de segurança com severidade alta ou maior, ou de erro, **bloqueia** o merge; os demais
+  aparecem no PR e na aba Security.
 
 ### Teste de mutação
 
