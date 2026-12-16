@@ -179,9 +179,9 @@ estão em [`AGENTS.md`](AGENTS.md), a fonte única também lida pelos agentes de
 
 Duas camadas verificam o código: o **pre-commit**, a cada `git commit`, e o **CI** (GitHub Actions,
 [`ci.yml`](.github/workflows/ci.yml)), a cada Pull Request e a cada merge na `main`. Dois rulesets protegem a
-`main`: o `main`, sem exceção para ninguém, exige os três jobs verdes com a branch em dia, as conversas do
-review resolvidas e nenhum alerta novo grave do CodeQL; o `main-review` exige uma aprovação, que o dono do
-repositório pode dispensar no merge.
+`main`: o `main`, sem exceção para ninguém, exige os três jobs verdes com a branch em dia e nenhum alerta novo
+grave do CodeQL; o `main-review` exige PR, uma aprovação e as conversas do review resolvidas, e o dono do
+repositório pode dispensar essas exigências no merge.
 
 | Job | Verifica | Reproduzir localmente |
 |---|---|---|

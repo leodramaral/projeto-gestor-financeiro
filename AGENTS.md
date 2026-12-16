@@ -59,11 +59,13 @@ openspec validate --all                               # SEM --strict
   `core/tests/test_migrations.py` falha quando um model muda sem a migração correspondente.
 - **Rulesets do `main`** (configurados no GitHub, fora do repositório). São dois porque o bypass vale para o
   ruleset inteiro:
-  - `main`, **sem bypass**: PR obrigatório (merge ou squash; o rebase está desligado no repositório), os três
-    jobs do CI verdes com a branch em dia com o `main`, conversas do review resolvidas e nenhum alerta novo do
+  - `main`, **sem bypass**: os três jobs do CI verdes com a branch em dia com o `main` e nenhum alerta novo do
     CodeQL de segurança com severidade alta ou maior, nem de erro. Ninguém mescla com o CI vermelho, nem o dono.
-  - `main-review`: 1 aprovação, descartada a cada push. O dono pode pulá-la, só no merge de PR. O bypass olha
-    quem mescla, não quem abriu o PR: vale também em PR do Dependabot ou de terceiros.
+  - `main-review`: PR obrigatório (merge ou squash; o rebase está desligado no repositório), 1 aprovação,
+    descartada a cada push, e conversas do review resolvidas. O dono pode pular essas exigências, só no merge de
+    PR. O bypass olha quem mescla, não quem abriu o PR: vale também em PR do Dependabot ou de terceiros.
+  - **Não repita um tipo de regra nos dois rulesets.** Regras do mesmo tipo são somadas numa só, na versão mais
+    restritiva, e o bypass do `main-review` deixa de valer para ela (foi o que travou o merge do PR #125).
   - Renomear um job obrigatório (`quality`, `tests`, `openspec`) exige atualizar o ruleset `main` no mesmo PR;
     senão todo PR fica esperando um check que não chega.
 - **Aviso ao usuário é toast.** Confirmação ou resultado de uma ação sai como toast, nunca como alerta no
