@@ -24,13 +24,19 @@ jobs:
     permissions:
       contents: read
       security-events: write
+    # Uma análise por linguagem: o backend, o JavaScript de `static/js/` (os pontos com
+    # `innerHTML`) e os próprios workflows (injeção de script, permissões, checkout inseguro).
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
     steps:
       - uses: actions/checkout@v7
       - uses: github/codeql-action/init@v4
         with:
-          languages: python
-          # Python é interpretado: não há etapa de build.
+          languages: ${{ matrix.language }}
+          # Nenhuma das três tem etapa de build.
           build-mode: none
       - uses: github/codeql-action/analyze@v4
         with:
-          category: "/language:python"
+          category: "/language:${{ matrix.language }}"

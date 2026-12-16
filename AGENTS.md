@@ -52,12 +52,22 @@ openspec validate --all                               # SEM --strict
   Compose, que também copia para `static/dist/` o Alpine, o Chart.js e a fonte Outfit
   (`@fontsource-variable/outfit`, `scripts/copy-alpine.mjs`). Node só existe dentro do contêiner.
 - **Qualidade e CI.** Ruff (`E,F,I,UP,B,DJ,C90,S`, complexidade máxima 10, linha de 100; `S` é a checagem de segurança do
-  Bandit, isenta só em `**/tests/**`) roda só via
-  pre-commit (`.pre-commit-config.yaml`; instale com `uvx pre-commit install`). O CI
-  (`.github/workflows/ci.yml`: `quality`, `tests`, `openspec`) repete tudo, e o CodeQL
-  (`codeql.yml`, a cada PR e semanalmente) analisa a segurança; **não mescle com o CI
-  vermelho**. O piso de cobertura (`fail_under` no `pyproject.toml`) só sobe, nunca é rebaixado para
-  fazer um PR passar.
+  Bandit, isenta só em `**/tests/**`) roda só via pre-commit (`.pre-commit-config.yaml`; instale com
+  `uvx pre-commit install`). O CI (`.github/workflows/ci.yml`: `quality`, `tests`, `openspec`) repete tudo, e o
+  CodeQL (`codeql.yml`: Python, JavaScript e Actions, a cada PR e semanalmente) analisa a segurança. O piso de
+  cobertura (`fail_under` no `pyproject.toml`) só sobe, nunca é rebaixado para fazer um PR passar. O
+  `core/tests/test_migrations.py` falha quando um model muda sem a migração correspondente.
+- **Rulesets do `main`** (configurados no GitHub, fora do repositório). São dois porque o bypass vale para o
+  ruleset inteiro:
+  - `main`, **sem bypass**: os três jobs do CI verdes com a branch em dia com o `main` e nenhum alerta novo do
+    CodeQL de segurança com severidade alta ou maior, nem de erro. Ninguém mescla com o CI vermelho, nem o dono.
+  - `main-review`: PR obrigatório (merge ou squash; o rebase está desligado no repositório), 1 aprovação,
+    descartada a cada push, e conversas do review resolvidas. O dono pode pular essas exigências, só no merge de
+    PR. O bypass olha quem mescla, não quem abriu o PR: vale também em PR do Dependabot ou de terceiros.
+  - **Não repita um tipo de regra nos dois rulesets.** Regras do mesmo tipo são somadas numa só, na versão mais
+    restritiva, e o bypass do `main-review` deixa de valer para ela (foi o que travou o merge do PR #125).
+  - Renomear um job obrigatório (`quality`, `tests`, `openspec`) exige atualizar o ruleset `main` no mesmo PR;
+    senão todo PR fica esperando um check que não chega.
 - **Aviso ao usuário é toast.** Confirmação ou resultado de uma ação sai como toast, nunca como alerta no
   corpo da tela: no servidor, `messages.success|error|warning|info(request, "texto")` (texto de produto, em
   pt-BR) e os layouts `base.html` e `base_auth.html` já o mostram, então a tela **não** inclui laço de
