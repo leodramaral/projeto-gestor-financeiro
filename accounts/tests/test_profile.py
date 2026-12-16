@@ -1,3 +1,5 @@
+from datetime import UTC, datetime
+
 import pytest
 from django.template import Context, Template
 from django.urls import reverse
@@ -30,7 +32,9 @@ def test_avatar_partial_renders_initials_and_size():
 
 @pytest.mark.django_db
 def test_profile_shows_own_data_only(client, make_user):
-    user = make_user()
+    # 01:20 UTC on the 16th is 22:20 on the 15th in America/Sao_Paulo: the page must show the
+    # local date, and a fixed instant keeps the test independent of when it runs.
+    user = make_user(date_joined=datetime(2026, 12, 16, 1, 20, tzinfo=UTC))
     client.force_login(user)
 
     content = client.get(reverse("accounts:profile")).content.decode()
@@ -38,7 +42,7 @@ def test_profile_shows_own_data_only(client, make_user):
     assert "Ana Souza" in content
     assert "ana@exemplo.com" in content
     assert "Sim, em" in content
-    assert user.date_joined.strftime("%d/%m/%Y") in content
+    assert "15/12/2026" in content
 
 
 @pytest.mark.django_db
