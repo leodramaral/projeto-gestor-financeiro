@@ -51,12 +51,14 @@ openspec validate --all                               # SEM --strict
 - **`static/dist/` e `node_modules/` não são versionados:** o CSS compilado nasce do serviço `css` do
   Compose, que também copia para `static/dist/` o Alpine, o Chart.js e a fonte Outfit
   (`@fontsource-variable/outfit`, `scripts/copy-alpine.mjs`). Node só existe dentro do contêiner.
-- **Qualidade e CI.** Ruff (`E,F,I,UP,B,DJ,C90,S`, complexidade máxima 10, linha de 100; `S` é a checagem de segurança do
+- **Qualidade e CI.** Ruff (`E,F,I,UP,B,DJ,C90,S,DTZ,PT,SIM,RET,C4,PIE,PERF,T20`,
+  complexidade máxima 10, linha de 100; `S` é a checagem de segurança do
   Bandit, isenta só em `**/tests/**`) roda só via pre-commit (`.pre-commit-config.yaml`; instale com
   `uvx pre-commit install`). O CI (`.github/workflows/ci.yml`: `quality`, `tests`, `openspec`) repete tudo, e o
   CodeQL (`codeql.yml`: Python, JavaScript e Actions, a cada PR e semanalmente) analisa a segurança. O piso de
   cobertura (`fail_under` no `pyproject.toml`) só sobe, nunca é rebaixado para fazer um PR passar. O
-  `core/tests/test_migrations.py` falha quando um model muda sem a migração correspondente.
+  `core/tests/test_migrations.py` falha quando um model muda sem a migração correspondente. O pytest trata
+  todo aviso como erro (`filterwarnings`): uma exceção nova entra restrita e com o motivo em comentário.
 - **Rulesets do `main`** (configurados no GitHub, fora do repositório). São dois porque o bypass vale para o
   ruleset inteiro:
   - `main`, **sem bypass**: os três jobs do CI e o `dependency-review` verdes com a branch em dia com o `main` e

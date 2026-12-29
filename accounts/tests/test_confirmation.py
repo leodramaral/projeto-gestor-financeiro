@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 import pytest
 from django.core import mail
@@ -58,7 +58,9 @@ def test_wrong_token_does_not_reveal_confirmed_account(client, make_user):
 def test_expired_link_does_not_confirm(client, make_user, monkeypatch, settings):
     user = make_user(confirmed=False)
     link = pending_link(user)
-    later = datetime.now() + timedelta(seconds=settings.PASSWORD_RESET_TIMEOUT + 60)
+    later = email_confirmation_token._now() + timedelta(
+        seconds=settings.PASSWORD_RESET_TIMEOUT + 60
+    )
     monkeypatch.setattr(email_confirmation_token, "_now", lambda: later)
 
     response = client.get(link)
@@ -74,7 +76,9 @@ def test_expired_link_does_not_confirm(client, make_user, monkeypatch, settings)
 def test_link_still_valid_just_before_expiry(client, make_user, monkeypatch, settings):
     user = make_user(confirmed=False)
     link = pending_link(user)
-    later = datetime.now() + timedelta(seconds=settings.PASSWORD_RESET_TIMEOUT - 60)
+    later = email_confirmation_token._now() + timedelta(
+        seconds=settings.PASSWORD_RESET_TIMEOUT - 60
+    )
     monkeypatch.setattr(email_confirmation_token, "_now", lambda: later)
 
     assert client.get(link).context["outcome"] == "confirmed"
