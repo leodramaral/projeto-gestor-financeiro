@@ -21,7 +21,7 @@ def test_create_user_normalizes_email_and_hashes_password():
 
 @pytest.mark.django_db
 def test_create_user_requires_email():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="The email must be set"):
         User.objects.create_user("", "senha-segura-123", name="Ana")
 
 
@@ -36,7 +36,7 @@ def test_create_superuser_is_staff_and_confirmed():
 
 @pytest.mark.django_db
 def test_create_superuser_rejects_non_staff():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="must have is_staff and is_superuser"):
         User.objects.create_superuser("root@exemplo.com", "x", name="Root", is_staff=False)
 
 

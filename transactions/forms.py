@@ -104,9 +104,12 @@ class TransactionForm(StyledFormMixin, forms.ModelForm):
         kind = cleaned.get("kind")
         if kind == Transaction.Kind.INCOME:
             cleaned["category"] = None
-        elif kind == Transaction.Kind.EXPENSE and not cleaned.get("category"):
-            if "category" not in self.errors:
-                self.add_error("category", "Escolha a categoria da despesa.")
+        elif (
+            kind == Transaction.Kind.EXPENSE
+            and not cleaned.get("category")
+            and "category" not in self.errors
+        ):
+            self.add_error("category", "Escolha a categoria da despesa.")
         return cleaned
 
     def clean_description(self):
