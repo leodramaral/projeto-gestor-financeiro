@@ -90,3 +90,22 @@ updates:
     groups:
       actions-minor-patch:
         update-types: ["minor", "patch"]
+      # Com a ação fixada por SHA, `init` e `analyze` do CodeQL são dependências separadas, e as duas
+      # precisam estar na mesma versão: a major chega num PR só.
+      codeql-major:
+        patterns: ["github/codeql-action/*"]
+        update-types: ["major"]
+
+  # `.pre-commit-config.yaml`: o `rev` de cada repositório de hooks.
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "America/Sao_Paulo"
+    commit-message:
+      prefix: "chore(deps)"
+    labels: ["dependencies"]
+    groups:
+      pre-commit-minor-patch:
+        update-types: ["minor", "patch"]

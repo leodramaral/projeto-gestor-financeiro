@@ -1,0 +1,7 @@
+# Configuração do zizmor (hook do pre-commit), que lê este arquivo sozinho.
+rules:
+  dependabot-cooldown:
+    config:
+      # O padrão da regra é 7 dias. O projeto fica com a espera padrão do GitHub: 3 dias nas atualizações
+      # de versão e nenhuma nas de segurança. Um `cooldown` menor que isso no dependabot.yml reprova.
+      days: 3

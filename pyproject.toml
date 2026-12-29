@@ -16,6 +16,10 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-django>=4.14.0",
 ]
+# Só para o job `quality` do CI; fora do grupo `dev`, não entra na imagem do Docker.
+lint = [
+    "pre-commit>=4.7.0",
+]
 
 [tool.pytest.ini_options]
 # A opção de linha de comando vence o DJANGO_SETTINGS_MODULE do .env (dev).
