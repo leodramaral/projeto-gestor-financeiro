@@ -21,8 +21,19 @@ dev = [
 # A opção de linha de comando vence o DJANGO_SETTINGS_MODULE do .env (dev).
 # `--ignore=worktrees`: as worktrees locais (ver AGENTS.md) não entram na coleta. Não use
 # `norecursedirs`: ele substitui a lista padrão do pytest.
-addopts = "--ds=config.settings.test --ignore=worktrees --ignore=mutants"
+# `--strict-markers` e `--strict-config`: marcador não registrado ou chave desconhecida nesta seção
+# é erro, não aviso (um nome digitado errado não passa em silêncio).
+addopts = "--ds=config.settings.test --ignore=worktrees --ignore=mutants --strict-markers --strict-config"
 python_files = ["test_*.py"]
+# Teste marcado com `xfail` que passa a funcionar falha: a marca vencida precisa sair.
+xfail_strict = true
+# Todo aviso é erro: uma função obsoleta falha já, e não só na migração de versão. Uma exceção entra
+# abaixo do "error", restrita (categoria, mensagem ou módulo), com o motivo em comentário.
+filterwarnings = [
+    "error",
+    # Pasta sem permissão de escrita (uid do host diferente do contêiner) é do ambiente, não do código.
+    "default::pytest.PytestCacheWarning",
+]
 
 [tool.mutmut]
 # Teste de mutação (ver AGENTS.md). Rode sempre por `scripts/mutation`, que limita o paralelismo:
@@ -69,12 +80,27 @@ target-version = "py312"
 extend-exclude = ["*/migrations/*"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "DJ", "C90", "S"]
+select = [
+    "E", "F", "I", "UP", "B", "DJ", "C90", "S",
+    "DTZ",  # data e hora sem fuso
+    "PT",  # estilo do pytest
+    "SIM",  # simplificações
+    "RET",  # retornos
+    "C4",  # comprehensions
+    "PIE",  # código supérfluo
+    "PERF",  # laços lentos
+    "T20",  # `print` esquecido
+]
+# PT018 (dividir `assert a and b`): só estilo, porque o pytest já mostra qual parte falhou.
+ignore = ["PT018"]
 
 [tool.ruff.lint.per-file-ignores]
 # Testes usam `assert` por natureza (S101), senhas de fixture (S105/S106/S107) e leem XML do próprio
-# repositório (S314): nada disso é risco de produção. Código fora de testes não tem isenção.
+# repositório (S314): nada disso é risco de produção. Código fora de testes não tem isenção de `S`.
 "**/tests/**" = ["S101", "S105", "S106", "S107", "S314"]
+# Scripts de linha de comando: o `print` é a saída do programa (T201), não depuração esquecida.
+"scripts/mutation_score.py" = ["T201"]
+"**/skills/revisar-codigo/scripts/verify_citations.py" = ["T201"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10

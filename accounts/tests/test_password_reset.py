@@ -33,8 +33,7 @@ def ask_reset(client, email="ana@exemplo.com"):
 
 def open_link(client, path):
     """Follow the link, then the redirect Django makes to hide the token from the URL."""
-    response = client.get(path, follow=True)
-    return response
+    return client.get(path, follow=True)
 
 
 def submit_new_password(client, path, password=NEW_PASSWORD, confirm=None):

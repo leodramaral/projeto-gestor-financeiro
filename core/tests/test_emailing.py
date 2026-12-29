@@ -55,7 +55,7 @@ def test_context_is_escaped_in_html_and_literal_in_text(tmp_path, settings):
 
 
 def test_subject_with_newline_is_rejected():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="newlines"):
         send_templated_email("a@example.com", "Oi\nBcc: x@example.com", "test_message")
     assert mail.outbox == []
 
@@ -71,9 +71,11 @@ def test_command_sends_test_email():
     "error", [smtplib.SMTPException("secret-host"), ConnectionRefusedError("secret-host")]
 )
 def test_command_reports_connection_failure_without_config(error):
-    with mock.patch("core.emailing.EmailMultiAlternatives.send", side_effect=error):
-        with pytest.raises(CommandError) as exc_info:
-            call_command("send_test_email", "dev@example.com")
+    with (
+        mock.patch("core.emailing.EmailMultiAlternatives.send", side_effect=error),
+        pytest.raises(CommandError) as exc_info,
+    ):
+        call_command("send_test_email", "dev@example.com")
 
     assert "Falha ao enviar" in str(exc_info.value)
     assert "secret-host" not in str(exc_info.value)

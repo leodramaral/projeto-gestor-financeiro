@@ -1,12 +1,12 @@
 """Every authenticated page has one h1 with its title and no breadcrumb trail."""
 
 import re
-from datetime import date
 from decimal import Decimal
 
 import pytest
 from django.contrib.auth import get_user_model
 from django.urls import reverse
+from django.utils import timezone
 
 from goals.models import Goal
 from transactions.models import Category, Transaction
@@ -27,7 +27,7 @@ def objects(logged_client):
         user=user,
         kind="expense",
         amount=Decimal("10.00"),
-        date=date.today(),
+        date=timezone.localdate(),
         description="Mercado",
         category=Category.other(),
     )
