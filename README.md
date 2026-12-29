@@ -179,9 +179,9 @@ estão em [`AGENTS.md`](AGENTS.md), a fonte única também lida pelos agentes de
 
 Duas camadas verificam o código: o **pre-commit**, a cada `git commit`, e o **CI** (GitHub Actions,
 [`ci.yml`](.github/workflows/ci.yml)), a cada Pull Request e a cada merge na `main`. Dois rulesets protegem a
-`main`: o `main`, sem exceção para ninguém, exige os três jobs verdes com a branch em dia e nenhum alerta novo
-grave do CodeQL; o `main-review` exige PR, uma aprovação e as conversas do review resolvidas, e o dono do
-repositório pode dispensar essas exigências no merge.
+`main`: o `main`, sem exceção para ninguém, exige os três jobs e a revisão de dependências verdes com a branch
+em dia e nenhum alerta novo grave do CodeQL; o `main-review` exige PR, uma aprovação e as conversas do review
+resolvidas, e o dono do repositório pode dispensar essas exigências no merge.
 
 | Job | Verifica | Reproduzir localmente |
 |---|---|---|
@@ -199,8 +199,8 @@ repositório pode dispensar essas exigências no merge.
 - **Job vermelho:** o link **Details** no PR abre o log; o erro está perto do fim. Um novo push reexecuta.
 - **Exceção de lint:** só com justificativa, registrada no `pyproject.toml` (ou `# noqa: S<código>` com o
   motivo) e avaliada no PR.
-- **Dependabot** abre PRs semanais de atualização (Python, npm, Docker, Actions); Django, Node, PostgreSQL e
-  Python ficam nas versões LTS fixadas em [`dependabot.yml`](.github/dependabot.yml).
+- **Dependabot** abre PRs semanais de atualização (Python, npm, Docker, Actions e hooks do pre-commit); Django,
+  Node, PostgreSQL e Python ficam nas versões LTS fixadas em [`dependabot.yml`](.github/dependabot.yml).
 - **CodeQL** analisa o Python, o JavaScript e os workflows em todo PR, em todo push na `main` e semanalmente.
   Um alerta novo de segurança com severidade alta ou maior, ou de erro, **bloqueia** o merge; os demais
   aparecem no PR e na aba Security.
